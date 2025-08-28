@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Event Uploader</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    p {
+      text-align: center;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 20px;
+      background: #3498db;
+      color: white;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>College Event Uploader</h1>
+    <p>Submit your event details and upload posters/brochures for approval.</p>
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <label>Event Title *</label>
+      <input type="text" name="title" placeholder="e.g., National Tech Symposium 2025" required />
+
+      <label>Category *</label>
+      <input type="text" name="category" placeholder="Workshop / Cultural / Technical" required />
+
+      <label>Organizing Dept/Club *</label>
+      <input type="text" name="organizer" placeholder="e.g., CSE Department / Coding Club" required />
+
+      <label>Venue / Platform *</label>
+      <input type="text" name="venue" placeholder="e.g., Main Auditorium / Google Meet" required />
+
+      <label>Date *</label>
+      <input type="date" name="date" required />
+
+      <label>Start Time *</label>
+      <input type="time" name="start_time" required />
+
+      <label>End Time</label>
+      <input type="time" name="end_time" />
+
+      <label>Description *</label>
+      <textarea name="description" rows="4" placeholder="Agenda, speakers, fees..." required></textarea>
+
+      <label>Registration Link</label>
+      <input type="url" name="registration_link" placeholder="https://..." />
+
+      <label>Contact Email *</label>
+      <input type="email" name="contact_email" required />
+
+      <label>Event Poster (PNG/JPG, ≤ 5 MB) *</label>
+      <input type="file" name="poster" accept="image/png, image/jpeg" required />
+
+      <label>Brochure / Rules (PDF, ≤ 10 MB)</label>
+      <input type="file" name="brochure" accept="application/pdf" />
+
+      <label>Extra Attachments (images/videos)</label>
+      <input type="file" name="attachments" multiple />
+
+      <label>Tags (comma separated)</label>
+      <input type="text" name="tags" placeholder="AI, Placement, Cultural" />
+
+      <label>Internal Notes (Admins only)</label>
+      <textarea name="notes" rows="3"></textarea>
+
+      <label>
+        <input type="checkbox" name="confirm" required /> I confirm all details are accurate and I have rights to upload these files.
+      </label>
+
+      <button type="submit">Submit Event</button>
+    </form>
+  </div>
+</body>
+</html>
